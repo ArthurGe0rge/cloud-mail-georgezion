@@ -11,6 +11,7 @@ import roleService from '../service/role-service';
 import userService from '../service/user-service';
 import telegramService from '../service/telegram-service';
 import aiService from '../service/ai-service';
+import { matchesForwardRule, parseEmailList } from './forward-routing';
 
 export async function email(message, env, ctx) {
 
@@ -147,14 +148,8 @@ export async function email(message, env, ctx) {
 		emailRow = await emailService.completeReceive({ env }, account ? emailConst.status.RECEIVE : emailConst.status.NOONE, emailRow.emailId);
 
 
-		if (ruleType === settingConst.ruleType.RULE) {
-
-			const emails = ruleEmail.split(',');
-
-			if (!emails.includes(message.to)) {
-				return;
-			}
-
+		if (!matchesForwardRule(message.to, ruleType, ruleEmail)) {
+			return;
 		}
 
 		//转发到TG
@@ -165,7 +160,7 @@ export async function email(message, env, ctx) {
 		//转发到其他邮箱
 		if (forwardStatus === settingConst.forwardStatus.OPEN && forwardEmail) {
 
-			const emails = forwardEmail.split(',');
+			const emails = parseEmailList(forwardEmail);
 
 			await Promise.all(emails.map(async email => {
 
