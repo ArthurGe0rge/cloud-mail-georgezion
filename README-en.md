@@ -35,6 +35,7 @@ With only one domain, you can create multiple different email addresses, similar
 
 - [Live Demo](https://skymail.ink)<br>
 - [Deployment Guide](https://doc.skymail.ink/en/)<br>
+- [Keep `admin@georgezion.com` in CloudMail and forward it to Gmail](doc/admin-gmail-routing.md)<br>
 
 
 | ![](/doc/demo/demo1.png) | ![](/doc/demo/demo2.png) |
